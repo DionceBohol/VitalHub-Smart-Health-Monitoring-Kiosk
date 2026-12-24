@@ -1,0 +1,656 @@
+/* Fit live pulse capture into the 1024 x 600 kiosk card, including both values. */
+.pulse-reading-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  padding: clamp(12px, 3vh, 24px);
+  gap: 8px;
+}
+.pulse-reading-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(8px, 2vh, 16px);
+}
+.pulse-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.pulse-progress-timer {
+  font-size: 14px;
+  line-height: 28px;
+  min-height: 28px;
+}
+.pulse-progress-timer strong {
+  font-size: 24px;
+}
+.pulse-heart-stage {
+  display: grid;
+  place-items: center;
+  height: clamp(56px, 13vh, 88px);
+}
+.pulse-heart {
+  width: clamp(52px, 12vh, 80px);
+  height: clamp(52px, 12vh, 80px);
+  color: #e11d48;
+  fill: #ffe4e6;
+}
+.pulse-heart-active {
+  animation: pulse-heart-beat 1.2s ease-in-out infinite;
+  transform-origin: center;
+}
+.pulse-detection {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  line-height: 18px;
+}
+.pulse-progress-guidance {
+  max-width: 34ch;
+  font-size: 14px;
+  line-height: 20px;
+}
+.pulse-value-card {
+  min-width: 0;
+  padding: clamp(10px, 2vh, 16px) 8px;
+}
+.pulse-value-card > p:first-child {
+  font-size: 14px;
+  line-height: 20px;
+}
+.pulse-value {
+  margin: 4px 0 0;
+  font-size: clamp(28px, 6vh, 40px);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.pulse-unit,
+.pulse-range {
+  font-size: 12px;
+  line-height: 18px;
+}
+.pulse-range {
+  margin-top: 4px;
+}
+@keyframes pulse-heart-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.08);
+  }
+  40% {
+    transform: scale(1);
+  }
+  55% {
+    transform: scale(1.04);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse-heart-active {
+    animation: none;
+  }
+}
+
+.input-field {
+  width: 100%;
+  padding: 0.6rem 0.875rem;
+  border-radius: 0.75rem;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 0.8125rem;
+  outline: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    background 0.15s;
+}
+
+.input-field:focus {
+  border-color: #38bdf8;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+}
+
+.input-field::placeholder {
+  color: #94a3b8;
+}
+
+.measurement-overview-card {
+  padding: clamp(20px, 3vh, 32px) 20px;
+  border-color: var(--measurement-border);
+  background: linear-gradient(145deg, var(--measurement-surface), var(--measurement-tint));
+  box-shadow:
+    0 5px 12px -4px rgba(15, 23, 42, 0.22),
+    inset 0 1px 0 #ffffff;
+}
+.measurement-overview-card[data-tone="temperature"] {
+  --measurement-color: #c2410c;
+  --measurement-surface: #ffedd5;
+  --measurement-tint: #fed7aa;
+  --measurement-border: #fdba74;
+  --measurement-badge: #fdba74;
+}
+.measurement-overview-card[data-tone="pressure"] {
+  --measurement-color: #b91c1c;
+  --measurement-surface: #fee2e2;
+  --measurement-tint: #fecaca;
+  --measurement-border: #fca5a5;
+  --measurement-badge: #fca5a5;
+}
+.measurement-overview-card[data-tone="heart"] {
+  --measurement-color: #be185d;
+  --measurement-surface: #fce7f3;
+  --measurement-tint: #fbcfe8;
+  --measurement-border: #f9a8d4;
+  --measurement-badge: #f9a8d4;
+}
+.measurement-overview-card[data-tone="height"] {
+  --measurement-color: #6d28d9;
+  --measurement-surface: #ede9fe;
+  --measurement-tint: #ddd6fe;
+  --measurement-border: #c4b5fd;
+  --measurement-badge: #c4b5fd;
+}
+.measurement-overview-card[data-tone="weight"] {
+  --measurement-color: #0f766e;
+  --measurement-surface: #ccfbf1;
+  --measurement-tint: #99f6e4;
+  --measurement-border: #5eead4;
+  --measurement-badge: #5eead4;
+}
+.measurement-overview-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  color: var(--measurement-color);
+  background: var(--measurement-badge);
+}
+.measurement-overview-icon {
+  width: 36px;
+  height: 36px;
+}
+.measurement-overview-card h2 {
+  font-size: 20px;
+  min-height: 2.5em;
+  line-height: 1.25;
+}
+.measurement-overview-card p {
+  font-size: 16px;
+}
+.measurement-choice-amber,
+.result-card-amber {
+  border-color: #fbbf24;
+  background: linear-gradient(145deg, #fffbeb, #fde68a);
+  color: #92400e;
+}
+.measurement-choice-orange,
+.result-card-orange {
+  border-color: #fdba74;
+  background: linear-gradient(145deg, #fff7ed, #fed7aa);
+  color: #c2410c;
+}
+.measurement-choice-rose,
+.result-card-rose {
+  border-color: #f9a8d4;
+  background: linear-gradient(145deg, #fdf2f8, #fbcfe8);
+  color: #be185d;
+}
+.measurement-choice-teal,
+.result-card-teal {
+  border-color: #5eead4;
+  background: linear-gradient(145deg, #f0fdfa, #99f6e4);
+  color: #0f766e;
+}
+.measurement-choice-violet,
+.result-card-violet {
+  border-color: #c4b5fd;
+  background: linear-gradient(145deg, #f5f3ff, #ddd6fe);
+  color: #6d28d9;
+}
+
+/* Compact readings stay visible together; longer guidance scrolls separately. */
+.results-summary {
+  overflow: hidden;
+}
+.results-summary-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+  gap: 16px;
+}
+.results-summary-panel {
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 20px;
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 6px 16px -8px rgb(15 23 42 / 25%);
+  scrollbar-gutter: stable;
+}
+.results-summary-readings {
+  overflow: visible;
+  scrollbar-gutter: auto;
+}
+.results-summary-comments {
+  background: #0f2557;
+  color: white;
+}
+.results-summary-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-content: start;
+}
+.results-summary-reading {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.health-comment {
+  padding: 12px;
+  border: 1px solid;
+  border-radius: 16px;
+}
+.health-comment-neutral {
+  color: #334155;
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+.health-comment-normal {
+  color: #065f46;
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+.health-comment-review {
+  color: #78350f;
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+.health-comment-urgent {
+  color: #991b1b;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+.results-summary-comments .health-comment {
+  padding: 12px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: white;
+}
+.results-summary-comments > p {
+  color: white;
+}
+@media (max-height: 700px), (max-width: 1100px) {
+  .results-summary {
+    gap: 12px;
+  }
+  .results-summary-panel {
+    padding: 14px;
+  }
+  .results-summary-reading h3 {
+    font-size: 14px;
+  }
+  .results-summary-cards {
+    gap: 10px;
+  }
+  .results-summary-reading {
+    padding: 10px;
+  }
+  .results-summary-footer {
+    padding: 10px 16px;
+  }
+}
+@media (max-width: 700px) {
+  .results-summary-panels {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-y: auto;
+  }
+  .results-summary-panel {
+    overflow-y: visible;
+  }
+  .results-summary-footer p {
+    font-size: 12px;
+  }
+}
+.patient-welcome h1 {
+  font-size: clamp(2.25rem, 3.4vw, 3.5rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.patient-welcome h2 {
+  font-size: clamp(2rem, 2.7vw, 2.75rem);
+  line-height: 1.2;
+}
+.patient-welcome p {
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  line-height: 1.6;
+}
+.patient-welcome p.uppercase {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.4;
+}
+.measurement-selection {
+  gap: 16px;
+  overflow: hidden;
+}
+.measurement-selection-grid {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  overflow-y: auto;
+  padding: 4px;
+}
+.measurement-selection-card {
+  min-height: 0;
+  background-size: 240% 240%;
+  animation: measurement-gradient-shift 8s ease-in-out infinite alternate;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+.measurement-selection-card:nth-child(2) {
+  animation-delay: -2s;
+}
+.measurement-selection-card:nth-child(3) {
+  animation-delay: -4s;
+}
+.measurement-selection-card:nth-child(4) {
+  animation-delay: -6s;
+}
+.measurement-selection-card:nth-child(5) {
+  animation-delay: -8s;
+}
+@keyframes measurement-gradient-shift {
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 100% 100%;
+  }
+}
+@media (hover: hover) {
+  .measurement-selection-card:hover {
+    transform: translateY(-2px);
+  }
+}
+.measurement-selection-card:active {
+  transform: scale(0.985);
+}
+@media (prefers-reduced-motion: reduce) {
+  .measurement-selection-card {
+    animation: none;
+    background-size: 100% 100%;
+    transition: none;
+  }
+  .measurement-selection-card:hover,
+  .measurement-selection-card:active {
+    transform: none;
+  }
+}
+.measurement-selection-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.measurement-selection-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  box-shadow: 0 2px 5px rgb(15 23 42 / 15%);
+}
+@media (max-height: 700px), (max-width: 1100px) {
+  .measurement-selection {
+    padding: 16px;
+    gap: 12px;
+  }
+  .measurement-selection-header h1 {
+    font-size: 24px;
+    line-height: 1.2;
+  }
+  .measurement-selection-header p {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .measurement-selection-grid {
+    gap: 12px;
+  }
+  .measurement-selection-card {
+    padding: 12px;
+  }
+  .measurement-selection-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+  }
+  .measurement-selection-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+  .measurement-selection-card h2 {
+    margin-top: 8px;
+    font-size: 18px;
+    line-height: 24px;
+  }
+  .measurement-selection-card > p {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .measurement-selection-action {
+    padding-top: 8px;
+  }
+  .measurement-selection-reading {
+    margin-top: 4px;
+  }
+  .measurement-selection-reading > p {
+    font-size: 20px;
+    line-height: 26px;
+  }
+  .measurement-selection-status {
+    padding: 4px 10px;
+  }
+  .measurement-selection-footer {
+    padding: 10px 12px;
+  }
+  .measurement-selection-footer button {
+    padding: 10px 16px;
+  }
+}
+@media (max-width: 640px) {
+  .measurement-selection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: minmax(210px, 1fr);
+  }
+  .measurement-selection-card-top {
+    flex-wrap: wrap;
+  }
+  .measurement-selection-footer {
+    flex-wrap: wrap;
+  }
+}
+@media (max-height: 700px), (max-width: 1100px) {
+  .measurement-overview-card {
+    padding: 12px;
+  }
+  .measurement-overview-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+  .measurement-overview-icon {
+    width: 26px;
+    height: 26px;
+  }
+  .measurement-overview-card h2 {
+    font-size: 16px;
+  }
+  .measurement-overview-card p {
+    font-size: 14px;
+    margin-top: 4px;
+  }
+}
+
+/* Readable registration form with compact spacing for the 1024 × 600 kiosk. */
+.patient-registration {
+  height: 100dvh;
+}
+.patient-registration .registration-columns {
+  max-width: 1440px;
+}
+.patient-registration .registration-field {
+  min-width: 0;
+}
+.patient-registration .registration-field label {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: #1e293b;
+  letter-spacing: normal;
+}
+.patient-registration .input-field {
+  min-width: 0;
+  height: 44px;
+  padding: 8px 12px;
+  font-size: 17px;
+  font-weight: 500;
+  color: #0f172a;
+}
+.patient-registration .input-field::placeholder {
+  color: #64748b;
+  opacity: 1;
+}
+.patient-registration .registration-card-heading h2 {
+  font-size: 18px;
+  color: #0f172a;
+}
+.patient-registration .registration-card-heading p,
+.patient-registration header > div > p {
+  font-size: 14px;
+  color: #475569;
+}
+.patient-registration .registration-actions button {
+  font-size: 16px;
+}
+.patient-registration .registration-actions button:disabled {
+  color: #64748b;
+}
+.patient-registration .registration-qr {
+  width: 260px;
+}
+.patient-registration .registration-qr .text-slate-400 {
+  color: #475569;
+}
+
+@media (max-width: 1200px), (max-height: 700px) {
+  .patient-registration > aside {
+    width: 190px;
+  }
+  .patient-registration > aside nav a {
+    padding: 10px 8px;
+    gap: 8px;
+  }
+  .patient-registration header {
+    height: 60px;
+    padding-inline: 16px;
+  }
+  .patient-registration .registration-clock {
+    display: none;
+  }
+  .patient-registration .registration-main {
+    padding: 12px;
+  }
+  .patient-registration .registration-columns {
+    gap: 12px;
+  }
+  .patient-registration .registration-card-heading {
+    padding: 10px 16px;
+  }
+  .patient-registration .registration-fields {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .patient-registration .registration-fields > * {
+    margin-block: 0;
+  }
+  .patient-registration .registration-fields > .grid {
+    gap: 10px;
+  }
+  .patient-registration .registration-field {
+    gap: 4px;
+  }
+  .patient-registration .registration-field label {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .patient-registration .input-field {
+    font-size: 16px;
+    height: 40px;
+    padding: 6px 8px;
+  }
+  .patient-registration .registration-actions {
+    padding-top: 0;
+  }
+  .patient-registration .registration-actions button {
+    padding: 10px 12px;
+  }
+  .patient-registration .registration-qr {
+    width: 230px;
+  }
+  .patient-registration .registration-qr > div > div {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .patient-registration .registration-qr img {
+    width: 150px;
+    height: 150px;
+  }
+  .patient-registration .registration-qr button {
+    padding-block: 8px;
+  }
+}
+
+@media (max-width: 800px) {
+  .patient-registration > aside {
+    width: 172px;
+  }
+  .patient-registration header > div > p {
+    display: none;
+  }
+  .patient-registration .registration-columns {
+    flex-direction: column;
+  }
+  .patient-registration .registration-card {
+    width: 100%;
+    flex: none;
+  }
+  .patient-registration .registration-qr {
+    width: 100%;
+  }
+}

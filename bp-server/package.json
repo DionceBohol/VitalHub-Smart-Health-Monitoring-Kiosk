@@ -1,0 +1,11 @@
+{
+  "name": "vitalhub-bp-prototype-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.cjs",
+    "ports": "node -e \"require('serialport').SerialPort.list().then(p => console.table(p.map(({path,manufacturer,serialNumber}) => ({path,manufacturer,serialNumber}))))\""
+  },
+  "dependencies": { "serialport": "^12.0.0", "@serialport/parser-readline": "^12.0.0", "ws": "^8.18.0" }
+}

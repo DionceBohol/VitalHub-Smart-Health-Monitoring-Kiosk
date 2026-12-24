@@ -1,0 +1,45 @@
+# Local environment files
+.env.local
+bp-server/bp-service.env
+
+# Dependencies and build output
+node_modules/
+dist/
+output/
+hardware/bp_v8_retry/.pio/
+
+# Temporary files and archives
+.tmp/
+tmp/
+*.zip
+
+# Keep credentials and machine-specific settings private
+.env
+.env.*
+*.env
+*.env.*
+!.env.example
+!*.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+*.sqlite*
+*.db
+*.csv
+*.dump
+*.bak
+*.sql.gz
+.npmrc
+.vscode/
+.idea/
+.DS_Store
+desktop.ini
+Thumbs.db
+__pycache__/
+*.py[cod]
+.venv/
+.pio/
+coverage/
+supabase/.temp/
