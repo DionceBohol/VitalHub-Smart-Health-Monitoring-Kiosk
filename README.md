@@ -1,8 +1,46 @@
-# VitalHub | Smart Health Monitoring Kiosk
+<p align="center">
+  <img src="VitalHub-README/readme-assets/vitalhub.svg" width="88" alt="VitalHub pulse logo">
+</p>
 
-VitalHub connects a campus check-up kiosk to a staff portal. Patients scan a QR code, choose measurements and review their readings. Staff register patients and manage records.
+<h1 align="center">VitalHub</h1>
+<p align="center"><strong>Smart Health Monitoring Kiosk</strong></p>
 
-## Local development
+<p align="center">A campus check-up station where patients scan a QR code, choose what to measure and review their readings. Clinic staff use the web portal to register patients and manage records.</p>
+
+<p align="center">
+  <img src="VitalHub-README/readme-assets/stack.svg" alt="React 18, TypeScript, Vite 6, Tailwind CSS 4, Supabase and ESP32">
+</p>
+
+## A check-up in four steps
+
+| 01 · Scan a patient QR code | 02 · Choose a measurement |
+| :--- | :--- |
+| ![Kiosk waiting for a QR scan](VitalHub-README/readme-assets/scan.png) | ![Five measurement options](VitalHub-README/readme-assets/selection.png) |
+| **03 · Follow the live sensor prompts** | **04 · Review and submit readings** |
+| ![Heart rate and oxygen countdown](VitalHub-README/readme-assets/pulse.png) | ![Completed measurements with retake options](VitalHub-README/readme-assets/review.png) |
+
+*The screenshots show sample readings. The blood pressure cuff is experimental.*
+
+## System features
+
+- **Patient check-in.** Staff register a patient and generate a QR code. Patients confirm their identity on the kiosk before starting.
+- **Flexible measurements.** Patients can take readings in any order, skip a measurement or repeat it before saving.
+- **Live feedback.** The interface shows when the sensor detects a finger and counts down to the heart rate and oxygen results.
+- **Visit history.** Patients can review past readings and open a temporary snapshot on their phone.
+
+## Hardware
+
+| Component | Role |
+| --- | --- |
+| USB QR scanner | Reads the patient code at check-in |
+| Raspberry Pi and ESP32 | Connect the kiosk software to the sensors |
+| GY-906 | Measures forehead temperature |
+| MAX30102 | Captures heart rate and blood oxygen saturation |
+| VL53L1X | Measures distance to calculate height |
+| Four load cells and HX711 | Measure weight on the platform |
+| Separate ESP32 and cuff | Run the experimental blood pressure measurement |
+
+## Installation and local development
 
 1. Install Node.js 24 and run `npm ci` from the folder containing `package.json`.
 2. Copy `.env.example` to `.env.local`. Use a separate Supabase project with fictional data for demos. Configure the sensor addresses for your devices.
@@ -75,7 +113,7 @@ and writes. Before exposing the app publicly, implement patient/staff
 authentication and appropriate RLS, plus HTTPS. Local HTTP does not encrypt
 the QR token or readings in transit; use only the intended trusted network.
 
-# Patient ID column migration
+## Patient ID column migration
 
 For patient roles, run `supabase/add_patient_role.sql` before using the updated
 registration form. New patients select Student, Faculty or Staff; existing
